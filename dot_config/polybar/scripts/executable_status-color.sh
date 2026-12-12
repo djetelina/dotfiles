@@ -24,6 +24,18 @@ colorize() {
     fi
 }
 
+# hwmonN numbering changes between boots, so look sensors up by driver name
+hwmon_temp() {
+    local h
+    for h in /sys/class/hwmon/hwmon*; do
+        if [[ $(<"$h/name") == "$1" ]]; then
+            cat "$h/temp1_input"
+            return
+        fi
+    done
+    return 1
+}
+
 case "$1" in
     cpu)
         read -r _ a1 b1 c1 d1 rest < /proc/stat
@@ -47,12 +59,12 @@ case "$1" in
         colorize "$pct" 70 90 $'\xef\x82\xa0' "${pct}%"
         ;;
     cpu-temp)
-        temp_raw=$(cat /sys/class/hwmon/hwmon5/temp1_input)
+        temp_raw=$(hwmon_temp coretemp) || exit 1
         temp=$(( temp_raw / 1000 ))
         colorize $temp 65 80 "" "${temp}°C"
         ;;
     gpu-temp)
-        temp_raw=$(cat /sys/class/hwmon/hwmon7/temp1_input)
+        temp_raw=$(hwmon_temp amdgpu) || exit 1
         temp=$(( temp_raw / 1000 ))
         colorize $temp 70 85 "GPU" "${temp}°C"
         ;;
