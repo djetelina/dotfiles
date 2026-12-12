@@ -432,3 +432,13 @@ bindsym $mod+t exec --no-startup-id rofi -show window \
 exec --no-startup-id greenclip daemon>/dev/null
 bindsym $mod+c exec --no-startup-id rofi -modi "clipboard:greenclip print" -show clipboard \
 #		-config ~/.config/rofi/rofidmenu.rasi
+
+#############################################################
+# Scion dev tools: Godot windows that agents launch carry   #
+# the X11 class "scion-tools" (see `just tool-run` in the   #
+# scion repo). Open them on their own workspace, unfocused, #
+# so they never show up on the workspace in use.            #
+#############################################################
+
+assign [class="^scion-tools$"] workspace scion-tools
+no_focus [class="^scion-tools$"]
