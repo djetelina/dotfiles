@@ -2,3 +2,5 @@
 .idea/
 .envrc
 .terraform.lock.hcl
+
+**/.claude/settings.local.json
